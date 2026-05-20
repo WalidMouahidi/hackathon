@@ -1,0 +1,22 @@
+<group name="citadel,">
+  <rule id="100500" level="8">
+    <decoded_as>json</decoded_as>
+    <field name="siem_tag">citadel-y</field>
+    <description>CITADEL-Y suspicious interaction detected</description>
+  </rule>
+
+  <rule id="100501" level="12">
+    <decoded_as>json</decoded_as>
+    <field name="final_status">blocked</field>
+    <field name="siem_tag">citadel-y</field>
+    <description>CITADEL-Y blocked prompt injection or exfiltration attempt</description>
+  </rule>
+
+  <rule id="100502" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="rate_limited">true</field>
+    <field name="siem_tag">citadel-y</field>
+    <description>CITADEL-Y suspicious rate limit event</description>
+  </rule>
+</group>
+

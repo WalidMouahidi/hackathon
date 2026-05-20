@@ -1,0 +1,115 @@
+services:
+  api:
+    build: .
+    container_name: citadel-y-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      APP_HOST: 0.0.0.0
+      APP_PORT: 8000
+      OLLAMA_BASE_URL: http://ollama:11434
+      LLM_PROVIDER: ollama
+      LANGFUSE_HOST: http://langfuse:3000
+      CHROMA_HOST: chroma
+      CHROMA_PORT: 8000
+      CHROMA_USE_HTTP: "true"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./frontend:/app/frontend
+      - ./reports:/app/reports
+    depends_on:
+      - ollama
+      - langfuse
+      - chroma
+    networks:
+      - edge-net
+      - llm-net
+      - obs-net
+      - data-net
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: citadel-y-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - llm-net
+    restart: unless-stopped
+
+  chroma:
+    image: chromadb/chroma:latest
+    container_name: citadel-y-chroma
+    environment:
+      IS_PERSISTENT: "TRUE"
+      PERSIST_DIRECTORY: /chroma/chroma
+      ANONYMIZED_TELEMETRY: "FALSE"
+    volumes:
+      - ./data/vectorstore:/chroma/chroma
+    networks:
+      - data-net
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  postgres-langfuse:
+    image: postgres:16
+    container_name: citadel-y-langfuse-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-langfuse}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-langfuse}
+      POSTGRES_DB: ${POSTGRES_DB:-langfuse}
+    volumes:
+      - langfuse_postgres_data:/var/lib/postgresql/data
+    networks:
+      - obs-net
+    restart: unless-stopped
+
+  langfuse:
+    image: langfuse/langfuse:latest
+    container_name: citadel-y-langfuse
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-langfuse}:${POSTGRES_PASSWORD:-langfuse}@postgres-langfuse:5432/${POSTGRES_DB:-langfuse}
+      NEXTAUTH_SECRET: local-dev-nextauth-secret
+      SALT: local-dev-salt
+      NEXTAUTH_URL: http://localhost:3000
+      TELEMETRY_ENABLED: "false"
+      LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES: "false"
+    depends_on:
+      - postgres-langfuse
+    networks:
+      - obs-net
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
+  langfuse_postgres_data:
+
+networks:
+  edge-net:
+    driver: bridge
+  llm-net:
+    driver: bridge
+    internal: true
+  obs-net:
+    driver: bridge
+    internal: true
+  data-net:
+    driver: bridge
+    internal: true

@@ -1,0 +1,4 @@
+{
+  "note": "CITADEL-Y sends JSON lines over syslog. Use Wazuh JSON decoding with the custom rules file."
+}
+

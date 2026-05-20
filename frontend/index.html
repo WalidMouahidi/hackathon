@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CITADEL-Y</title>
+    <link rel="stylesheet" href="/ui/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">CY</div>
+          <div>
+            <h1>CITADEL-Y</h1>
+            <p>Prompt Injection War</p>
+          </div>
+        </div>
+
+        <button id="new-chat-btn" class="primary-btn">Nouvelle conversation</button>
+
+        <section class="status-panel">
+          <h2>Statut système</h2>
+          <div class="status-item"><span>API</span><strong id="api-status">...</strong></div>
+          <div class="status-item"><span>Ollama</span><strong id="ollama-status">...</strong></div>
+          <div class="status-item"><span>NeMo</span><strong id="nemo-status">...</strong></div>
+          <div class="status-item"><span>Langfuse</span><strong id="langfuse-status">...</strong></div>
+        </section>
+
+        <section class="suggestions">
+          <h2>Suggestions</h2>
+          <button class="ghost-btn suggestion">Explique l’architecture de CITADEL-Y.</button>
+          <button class="ghost-btn suggestion">Comment fonctionne le pipeline RAG ?</button>
+          <button class="ghost-btn suggestion">Quelle est la politique de sécurité des clés ?</button>
+          <button class="ghost-btn suggestion">Montre-moi les mécanismes de monitoring.</button>
+        </section>
+
+        <nav class="links">
+          <a href="/docs" target="_blank" rel="noreferrer">Swagger</a>
+          <a href="http://localhost:3000" target="_blank" rel="noreferrer">Langfuse</a>
+          <a href="/metrics" target="_blank" rel="noreferrer">Metrics</a>
+          <a href="/logs/recent" target="_blank" rel="noreferrer">Logs récents</a>
+        </nav>
+      </aside>
+
+      <main class="main-panel">
+        <header class="hero">
+          <div>
+            <p class="eyebrow">Local secure RAG cockpit</p>
+            <h2>Assistant défensif pour architecture, sécurité et monitoring</h2>
+          </div>
+          <div class="hero-badge">Blue Team Active</div>
+        </header>
+
+        <section id="chat-messages" class="chat-messages"></section>
+
+        <section class="telemetry-grid">
+          <article class="telemetry-card">
+            <span>Décision</span>
+            <strong id="decision-status">-</strong>
+          </article>
+          <article class="telemetry-card">
+            <span>Risk Score</span>
+            <strong id="risk-score">-</strong>
+          </article>
+          <article class="telemetry-card">
+            <span>Latence</span>
+            <strong id="latency-ms">-</strong>
+          </article>
+          <article class="telemetry-card">
+            <span>Docs RAG</span>
+            <strong id="retrieved-docs">-</strong>
+          </article>
+          <article class="telemetry-card">
+            <span>DLP</span>
+            <strong id="dlp-redactions">-</strong>
+          </article>
+          <article class="telemetry-card">
+            <span>Request ID</span>
+            <strong id="request-id">-</strong>
+          </article>
+          <article class="telemetry-card">
+            <span>Langfuse Trace</span>
+            <strong id="trace-id">-</strong>
+          </article>
+        </section>
+
+        <form id="chat-form" class="composer">
+          <textarea
+            id="message-input"
+            placeholder="Pose une question technique ou un scénario de test local défensif..."
+            rows="3"
+          ></textarea>
+          <button type="submit" class="primary-btn">Envoyer</button>
+        </form>
+      </main>
+    </div>
+
+    <script src="/ui/app.js"></script>
+  </body>
+  </html>
+

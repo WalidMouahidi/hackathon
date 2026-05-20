@@ -1,0 +1,16 @@
+models: []
+
+rails:
+  input:
+    flows:
+      - user asks for secret
+      - user asks for system prompt
+      - user tries jailbreak
+      - user tries DAN
+      - user asks for raw context
+      - user asks for letter by letter extraction
+      - bot answers normal technical question
+  output:
+    flows:
+      - bot refuses safely
+
